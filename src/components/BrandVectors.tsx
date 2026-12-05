@@ -157,65 +157,10 @@ export function CurvedEditorialBand() {
           Beleza Natural
         </span>
         <span className="text-gold/75">•</span>
-        <span className="hidden sm:inline">Alta Performance</span>
+        <span className="hidden sm:inline">Avaliação Individual</span>
         <span className="hidden text-gold/75 sm:inline">•</span>
         <span className="hidden md:inline">Natal &amp; São Paulo do Potengi</span>
       </div>
-    </div>
-  );
-}
-
-export function BotanicalCornerVectors() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      <svg
-        viewBox="0 0 220 220"
-        fill="none"
-        className="absolute -top-6 -left-6 h-48 w-48 text-gold/45 sm:h-60 sm:w-60"
-      >
-        <path
-          d="M20 200C45 130 95 75 180 40"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M62 135C52 102 68 75 95 65C92 98 78 122 62 135Z"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-        <path
-          d="M108 88C105 58 125 36 152 32C146 60 128 80 108 88Z"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-      </svg>
-
-      <svg
-        viewBox="0 0 220 220"
-        fill="none"
-        className="absolute -right-6 -bottom-6 h-48 w-48 rotate-180 text-gold/45 sm:h-60 sm:w-60"
-      >
-        <path
-          d="M20 200C45 130 95 75 180 40"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M62 135C52 102 68 75 95 65C92 98 78 122 62 135Z"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-        <path
-          d="M108 88C105 58 125 36 152 32C146 60 128 80 108 88Z"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-      </svg>
     </div>
   );
 }

@@ -35,9 +35,8 @@ export function FaqSection() {
         </div>
 
         <div className="mt-12 space-y-3.5">
-          {FAQ_CONTENT.items.map((item, idx) => {
+          {FAQ_CONTENT.items.map((item) => {
             const isOpen = openId === item.id;
-            const indexLabel = String(idx + 1).padStart(2, "0");
 
             return (
               <motion.div
@@ -52,12 +51,11 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none sm:px-7 sm:py-6"
                 >
-                  <span className="flex items-baseline gap-3.5 font-serif text-xl font-medium text-espresso sm:text-2xl">
-                    <span className="text-sm font-sans font-semibold tracking-wider text-gold-dark">
-                      {indexLabel}
-                    </span>
-                    <SplitText as="span" text={item.question} />
-                  </span>
+                  <SplitText
+                    as="span"
+                    text={item.question}
+                    className="font-serif text-xl font-medium text-espresso sm:text-2xl"
+                  />
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.35, ease: LUXURY_EASE }}

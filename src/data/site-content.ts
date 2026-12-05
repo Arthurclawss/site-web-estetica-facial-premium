@@ -36,7 +36,7 @@ export const HERO_CONTENT = {
   secondaryCta: "Conhecer procedimentos",
   seals: [
     "Atendimento individualizado",
-    "Protocolos de alta performance",
+    "Avaliação presencial completa",
     "Natal (Zona Sul) e São Paulo do Potengi",
   ],
 };
