@@ -18,6 +18,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   title: "Janaina Costa | Estética Facial e Corporal | Natal e São Paulo do Potengi",
   description:
     "Protocolos personalizados de harmonização facial, corporal e cuidados com a pele. Natal (Zona Sul) e São Paulo do Potengi.",

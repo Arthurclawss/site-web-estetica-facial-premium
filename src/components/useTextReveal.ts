@@ -52,7 +52,7 @@ export function useTextReveal(
       function observe() {
         observer?.disconnect();
         // Pinned cards enter sideways. An expanded FAQ answer is already requested.
-        const inset = element?.closest(".procedures-track, #duvidas")
+        const inset = element?.closest(".procedures-track, #duvidas, [data-carousel-track]")
           ? 0
           : Math.round(window.innerHeight * 0.28);
         observer = new IntersectionObserver(([entry]) => {

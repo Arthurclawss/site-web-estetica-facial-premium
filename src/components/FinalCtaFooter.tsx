@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, MessageCircle, Phone } from "lucide-react";
+import { Privacy } from "@/components/Privacy";
 import { BlurText } from "@/components/BlurText";
 import { ContourWaveOverlay, MonogramJC } from "@/components/BrandVectors";
 import { SplitText } from "@/components/SplitText";
@@ -16,7 +17,7 @@ import {
 export function FinalCtaFooter() {
   return (
     <>
-      <section className="relative overflow-hidden bg-espresso py-20 text-cream sm:py-28">
+      <section className="section-edge relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#604839,#352b28_68%)] py-12 text-cream sm:py-20 lg:py-24">
         <ContourWaveOverlay />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 text-center sm:px-8">
@@ -31,22 +32,22 @@ export function FinalCtaFooter() {
               text={FINAL_CTA_CONTENT.title}
               highlightLastWords={2}
               highlightClassName="text-gold italic"
-              className="mt-4 font-serif text-3xl leading-tight font-medium tracking-tight text-cream sm:text-5xl"
+              className="mt-3 font-serif text-[1.75rem] leading-tight font-medium tracking-tight text-cream sm:mt-4 sm:text-5xl"
             />
 
             <BlurText
               as="p"
               mode="scroll"
               text={FINAL_CTA_CONTENT.description}
-              className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg"
+              className="mx-auto mt-3.5 max-w-xl text-base leading-relaxed text-cream/95 sm:mt-5 sm:text-lg"
             />
 
-            <div className="mt-9 flex justify-center">
+            <div className="mt-6 flex justify-center sm:mt-9">
               <a
                 href={buildWhatsAppUrl(WHATSAPP_MESSAGES.finalCta)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-gold px-9 py-4 text-sm font-semibold tracking-wide text-espresso shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream"
+                className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold tracking-wide text-espresso shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream sm:px-9 sm:py-4"
               >
                 <span>{FINAL_CTA_CONTENT.cta}</span>
                 <MessageCircle className="h-4 w-4" />
@@ -56,7 +57,7 @@ export function FinalCtaFooter() {
         </div>
       </section>
 
-      <footer className="relative overflow-hidden border-t border-gold/20 bg-[#1E1A18] pt-12 pb-24 text-cream">
+      <footer className="relative overflow-hidden border-t border-gold/20 bg-[#281f1c] pt-10 pb-20 text-cream sm:pt-12 sm:pb-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-4 text-center font-serif text-6xl font-medium tracking-tight text-cream/[0.03] select-none sm:text-8xl"
@@ -67,7 +68,7 @@ export function FinalCtaFooter() {
         <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-center sm:flex-row sm:px-8 sm:text-left">
           <div className="flex items-center gap-3">
             <MonogramJC className="h-9 w-9 shrink-0 text-cream" />
-            <p className="text-xs leading-relaxed text-cream/70 sm:text-sm">
+            <p className="text-sm leading-relaxed text-cream/90 sm:text-sm">
               {FINAL_CTA_CONTENT.footerText}
             </p>
           </div>
@@ -115,6 +116,7 @@ export function FinalCtaFooter() {
             </a>
           </div>
         </div>
+        <Privacy />
       </footer>
     </>
   );

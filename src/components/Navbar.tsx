@@ -24,18 +24,18 @@ export function Navbar() {
   const currentPill = hoveredHref ?? activeHref;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-espresso/10 bg-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-gold/40 bg-[#faf2e8]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:px-8 lg:py-3.5">
         <a
           href="#"
-          className="group flex items-center gap-2.5 leading-none focus:outline-none"
+          className="group flex items-center gap-2 leading-none lg:gap-2.5"
         >
-          <MonogramJC className="h-9 w-9 text-espresso transition-transform duration-300 group-hover:scale-105" />
+          <MonogramJC className="h-8 w-8 shrink-0 text-espresso lg:h-9 lg:w-9 transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col">
             <span className="font-serif text-xl font-semibold tracking-tight text-espresso sm:text-2xl">
               Janaina Costa
             </span>
-            <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.22em] text-gold-dark">
+            <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.13em] text-gold-dark lg:tracking-[0.22em]">
               Estética Facial &amp; Corporal
             </span>
           </div>
@@ -44,7 +44,7 @@ export function Navbar() {
         <nav
           aria-label="Navegação principal"
           onMouseLeave={() => setHoveredHref(null)}
-          className="hidden items-center gap-1 rounded-full border border-espresso/10 bg-sand/75 p-1 lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-espresso/10 bg-sand/45 p-1 lg:flex"
         >
           {NAV_LINKS.map((link) => {
             const isActive = currentPill === link.href;
@@ -78,12 +78,35 @@ export function Navbar() {
           href={buildWhatsAppUrl(WHATSAPP_MESSAGES.avaliacao)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-espresso px-4 py-2 text-xs font-medium tracking-wide text-cream transition-all duration-300 hover:border-gold hover:bg-espresso/90 sm:px-5 sm:py-2.5 sm:text-sm"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full lg:min-h-0 border border-gold/60 bg-espresso px-3 py-2 text-xs lg:px-4 font-medium tracking-wide text-cream transition-all duration-300 hover:border-gold hover:bg-espresso/90 sm:px-5 sm:py-2.5 sm:text-sm"
         >
           <span>Agendar</span>
           <MessageCircle className="h-3.5 w-3.5 text-gold" />
         </a>
       </div>
+
+      <nav
+        aria-label="Navegação rápida mobile"
+        className="mx-auto grid max-w-xl grid-cols-[1fr_1.55fr_1fr_1fr] gap-1 px-3 pb-1 sm:px-8 lg:hidden"
+      >
+        {NAV_LINKS.map((link) => {
+          const isActive = activeHref === link.href;
+          return (
+            <a
+              key={link.href}
+              href={link.href === "#sobre" ? "#sobre-mobile" : link.href}
+              onClick={() => setActiveHref(link.href)}
+              className={`flex min-h-11 items-center justify-center rounded-full px-1 text-xs font-medium transition-colors duration-200 ${
+                isActive
+                  ? "border border-gold/45 bg-sand text-espresso"
+                  : "border border-espresso/10 bg-cream/70 text-espresso/75 hover:text-espresso"
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
     </header>
   );
 }

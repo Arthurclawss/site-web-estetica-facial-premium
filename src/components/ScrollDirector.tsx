@@ -19,12 +19,30 @@ export function ScrollDirector() {
         if (!conditions?.motion) return;
 
         const desktop = conditions.desktop;
+        const curves = gsap.utils.toArray<HTMLElement | SVGElement>(".ambient-curve");
+        curves.forEach((curve) => {
+          const section = curve.closest("section");
+          if (!section || !curve.getClientRects().length) return;
+
+          const distance = desktop ? 26 : 9;
+          gsap.fromTo(curve, { y: -distance }, {
+            y: distance,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+            },
+          });
+        });
+
         const atmospheres = gsap.utils.toArray<HTMLElement>(".atmosphere-layer");
 
         atmospheres.forEach((layer) => {
           if (!layer.getClientRects().length) return;
 
-          const distance = desktop ? 24 : 10;
+          const distance = desktop ? 18 : 7;
           gsap.fromTo(
             layer,
             { y: -distance },

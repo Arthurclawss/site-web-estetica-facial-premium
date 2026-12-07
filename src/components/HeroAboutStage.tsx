@@ -30,16 +30,6 @@ export function HeroAboutStage() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia(stageRef);
 
-    media.add("(width < 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".hero-mobile-reveal", {
-        y: 16,
-        opacity: 0.65,
-        duration: 1.3,
-        stagger: 0.2,
-        ease: "power2.out",
-      });
-    });
-
     media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       // Progressive SVG stroke-draw animation in Hero
       const drawPaths = gsap.utils.toArray<SVGPathElement>(".hero-draw-path");
@@ -141,7 +131,7 @@ export function HeroAboutStage() {
                 mode="mount"
                 delay={0.55}
                 text={HERO_CONTENT.subtitle}
-                className="mt-5 max-w-xl text-lg leading-relaxed text-espresso/75"
+                className="mt-5 max-w-xl text-lg leading-relaxed text-espresso/90"
               />
 
               <div className="hero-fade mt-8 flex items-center gap-3.5">
@@ -189,7 +179,7 @@ export function HeroAboutStage() {
                         src="/images/janaina-costa.jpg"
                         alt="Dra. Janaina Costa — Estética Facial e Corporal"
                         fill
-                        priority
+                        fetchPriority="high"
                         sizes="38vw"
                         className="object-cover object-top"
                       />
@@ -225,7 +215,7 @@ export function HeroAboutStage() {
 
         <section
           id="sobre"
-          className="relative flex min-h-[calc(100vh-65px)] flex-col justify-center overflow-x-clip bg-sand py-20"
+          className="relative flex min-h-[calc(100vh-65px)] flex-col justify-center overflow-x-clip bg-sand py-16"
         >
           <LightSectionAtmosphere />
 
@@ -257,7 +247,7 @@ export function HeroAboutStage() {
                 className="mt-4 font-serif text-4xl leading-[1.15] font-medium tracking-tight text-espresso xl:text-[2.75rem]"
               />
 
-              <div className="mt-6 space-y-5 text-lg leading-relaxed text-espresso/80">
+              <div className="mt-6 space-y-5 text-lg leading-relaxed text-espresso/90">
                 {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
                   <BlurText key={idx} as="p" mode="scroll" text={paragraph} />
                 ))}
@@ -285,79 +275,70 @@ export function HeroAboutStage() {
         </section>
       </div>
 
-      {/* Mobile Stacked Hero + About */}
       <div className="lg:hidden">
-        <section className="relative overflow-hidden bg-cream pt-8 pb-14">
-          <HeroBackdropVectors />
-          <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="hero-mobile-reveal mx-auto max-w-md">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-gold/45 bg-sand shadow-[0_24px_60px_-24px_rgba(44,38,35,0.2)]">
-                <Image
-                  src="/images/janaina-costa.jpg"
-                  alt="Dra. Janaina Costa — Estética Facial e Corporal"
-                  fill
-                  priority
-                  sizes="100vw"
-                  className="object-cover object-top"
-                />
-                <div className="absolute right-4 bottom-4 left-4 rounded-2xl border border-gold/35 bg-cream/90 px-4 py-3 backdrop-blur-md">
-                  <p className="font-serif text-base font-medium text-espresso">
-                    Dra. Janaina Costa
-                  </p>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
-                    Harmonização &amp; Cuidados com a Pele
-                  </p>
-                </div>
-              </div>
+        <section className="relative overflow-hidden bg-[linear-gradient(125deg,#e7d2bb,#f8f1e8_26%,#f4eade_68%,#dfc4a6)] py-6 sm:py-8">
+          <div aria-hidden="true" className="ambient-curve pointer-events-none absolute -right-36 -bottom-24 h-96 w-64 rotate-35 rounded-[50%] border border-gold-dark/30 shadow-[0_0_0_12px_#d2ad7926,0_0_0_13px_#b28b5655,0_0_0_34px_#d2ad791a,0_0_0_35px_#b28b5644]" />
+          <div className="relative mx-auto max-w-xl px-4 sm:px-8">
+            <p className="text-[11px] leading-relaxed font-semibold tracking-wider text-gold-dark">
+              {HERO_CONTENT.tag}
+            </p>
+            <h1 className="mt-2 font-serif text-[clamp(2rem,6vw,2.75rem)] leading-[1.02] font-medium tracking-tight text-espresso">
+              {HERO_CONTENT.titleLines.join(" ")}
+            </h1>
+            <p className="mt-2.5 text-base leading-snug text-espresso">
+              {HERO_CONTENT.subtitle}
+            </p>
+
+            <div className="mt-4 grid gap-2 min-[440px]:grid-cols-2">
+              <a
+                href={buildWhatsAppUrl(WHATSAPP_MESSAGES.avaliacao)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-espresso px-3 py-2 text-center text-sm font-medium text-cream"
+              >
+                <span>{HERO_CONTENT.primaryCta}</span>
+                <MessageCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-gold" />
+              </a>
+              <a
+                href="#procedimentos"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-espresso/25 px-3 py-2 text-center text-sm font-medium text-espresso"
+              >
+                <span>Ver procedimentos</span>
+                <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-dark" />
+              </a>
             </div>
 
-            <div className="mt-8 flex flex-col items-start">
-              <span className="hero-tag inline-flex items-center rounded-full border border-gold/45 bg-sand/85 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-espresso/85">
-                {HERO_CONTENT.tag}
-              </span>
-              <SplitText
-                as="h1"
-                mode="mount"
-                delay={0.15}
-                text={HERO_CONTENT.titleLines.join(" ")}
-                highlightLastWords={2}
-                className="mt-5 font-serif text-4xl leading-[1.08] font-medium tracking-tight text-espresso sm:text-5xl"
-              />
-              <BlurText
-                mode="mount"
-                delay={0.65}
-                text={HERO_CONTENT.subtitle}
-                className="mt-4 text-base leading-relaxed text-espresso/75"
-              />
-              <div className="hero-fade mt-7 flex w-full flex-col gap-3 sm:flex-row">
-                <a
-                  href={buildWhatsAppUrl(WHATSAPP_MESSAGES.avaliacao)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-espresso px-7 py-4 text-sm font-medium text-cream"
-                >
-                  <span>{HERO_CONTENT.primaryCta}</span>
-                  <MessageCircle className="h-4 w-4 text-gold" />
-                </a>
-                <a
-                  href="#procedimentos"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-espresso/20 bg-cream/70 px-7 py-4 text-sm font-medium text-espresso"
-                >
-                  <span>{HERO_CONTENT.secondaryCta}</span>
-                  <ArrowDown className="h-4 w-4 text-gold-dark" />
-                </a>
+            <a
+              href="#sobre-mobile"
+              className="mt-4 flex min-h-24 items-center gap-3.5 overflow-hidden rounded-2xl border border-gold/45 bg-sand/55"
+            >
+              <div className="relative h-24 w-24 shrink-0 self-center">
+                <Image
+                  src="/images/janaina-costa.jpg"
+                  alt=""
+                  fill
+                  fetchPriority="high"
+                  sizes="96px"
+                  className="object-cover object-top"
+                />
               </div>
-              <ul className="hero-fade mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-espresso/10 pt-5 text-xs font-medium text-espresso/75">
-                {HERO_CONTENT.seals.map((seal) => (
-                  <li key={seal} className="inline-flex items-center gap-2">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gold/25 text-gold-dark">
-                      <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
-                    </span>
-                    <span>{seal}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <div className="min-w-0 py-2 pr-3">
+                <p className="font-serif text-xl leading-tight font-semibold">Dra. Janaina Costa</p>
+                <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-gold-dark">
+                  Sobre a especialista
+                  <ArrowDown aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                </p>
+              </div>
+            </a>
+
+            <ul className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs leading-relaxed text-espresso/80">
+              {HERO_CONTENT.seals.map((seal) => (
+                <li key={seal} className="flex items-start gap-1.5">
+                  <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-dark" />
+                  <span>{seal}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -365,32 +346,32 @@ export function HeroAboutStage() {
 
         <section
           id="sobre-mobile"
-          className="relative overflow-hidden bg-sand py-16"
+          className="relative overflow-hidden bg-sand py-10 sm:py-14"
         >
           <LightSectionAtmosphere />
-          <div data-scroll-reveal className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-            <SplitText as="span" className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark" text={ABOUT_CONTENT.tag} />
+          <div data-scroll-reveal className="relative z-10 mx-auto max-w-2xl px-5 sm:px-8">
+            <SplitText as="span" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark" text={ABOUT_CONTENT.tag} />
             <SplitText
               text={ABOUT_CONTENT.title}
               highlightLastWords={2}
-              className="mt-3 font-serif text-3xl leading-tight font-medium text-espresso sm:text-4xl"
+              className="mt-2.5 font-serif text-[1.75rem] leading-tight font-medium text-espresso sm:text-4xl"
             />
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-espresso/80">
+            <div className="mt-4 space-y-3 text-base leading-relaxed text-espresso">
               {ABOUT_CONTENT.paragraphs.map((p, idx) => (
                 <BlurText key={idx} text={p} />
               ))}
             </div>
-            <div className="mt-7 border-t border-espresso/15 pt-4">
-              <p className="font-serif text-2xl text-gold-dark italic">
+            <div className="mt-5 flex items-center justify-between border-t border-espresso/15 pt-3.5">
+              <p className="font-serif text-xl text-gold-dark italic">
                 Dra. Janaina Costa
               </p>
             </div>
-            <div className="mt-6">
+            <div className="mt-4">
               <a
                 href={buildWhatsAppUrl(WHATSAPP_MESSAGES.sobre)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-espresso px-7 py-4 text-sm font-medium text-cream"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3.5 text-sm font-medium text-cream sm:w-auto"
               >
                 <span>{ABOUT_CONTENT.cta}</span>
                 <MessageCircle className="h-4 w-4 text-gold" />

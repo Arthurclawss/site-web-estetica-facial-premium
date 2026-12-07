@@ -18,34 +18,24 @@ export function HeroBackdropVectors() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Warm radial atmosphere */}
-      <div className="absolute -top-28 right-[-6%] h-[540px] w-[540px] rounded-full bg-sand/95 blur-3xl" />
-      <div className="absolute top-1/3 left-[-8%] h-[400px] w-[400px] rounded-full bg-gold/20 blur-3xl" />
-
-      {/* Architectural hairline grid with radial mask */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_42%,#cba77c_0%,#e2c9ad_24%,transparent_56%),linear-gradient(115deg,#e6d2bd_0%,#f7efe5_22%,#f4eade_54%,#dcc0a0_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_47%,#f8f1e8_0%,#f8f1e8b3_32%,transparent_64%)]" />
       <svg
-        viewBox="0 0 1200 800"
-        preserveAspectRatio="xMidYMid slice"
+        viewBox="0 0 560 820"
         fill="none"
-        className="absolute inset-0 h-full w-full opacity-[0.34] [mask-image:radial-gradient(ellipse_at_65%_45%,black_28%,transparent_76%)]"
+        className="ambient-curve absolute -top-12 -left-16 w-[clamp(22rem,33vw,40rem)] [mask-image:linear-gradient(to_right,black_10%,transparent_88%)]"
       >
-        <defs>
-          <pattern
-            id="heroEditorialGrid"
-            width="64"
-            height="64"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 64 0 L 0 0 0 64"
-              fill="none"
-              stroke="#A98B5E"
-              strokeWidth="0.75"
-              strokeOpacity="0.55"
-            />
-          </pattern>
-        </defs>
-        <rect width="1200" height="800" fill="url(#heroEditorialGrid)" />
+        <path d="M0 0H530C270 101 83 226 117 449S250 730 0 820Z" fill="#cda77b" opacity=".22" />
+        {[0, 17, 27, 62].map((offset) => (
+          <path
+            key={offset}
+            transform={`translate(${offset} 0)`}
+            d="M530 0C270 101 83 226 117 449S250 730 0 820"
+            stroke="#ab7944"
+            strokeWidth={offset === 0 ? 2 : 1}
+            opacity={offset === 62 ? 0.25 : 0.55}
+          />
+        ))}
       </svg>
 
       {/* Concentric orbital arcs + golden star markers */}
@@ -114,7 +104,7 @@ export function HeroBackdropVectors() {
         viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         fill="none"
-        className="hero-wave-layer absolute right-0 bottom-0 left-0 h-48 w-full opacity-65"
+        className="ambient-curve absolute right-0 bottom-0 left-0 h-48 w-full opacity-65"
       >
         <path
           className="hero-draw-path"
@@ -142,7 +132,7 @@ export function CurvedEditorialBand() {
         viewBox="0 0 1440 60"
         preserveAspectRatio="none"
         fill="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+        className="pointer-events-none absolute bottom-2 left-1/2 aspect-[24/1] w-[125%] -translate-x-1/2 translate-y-1/2 opacity-45 max-lg:[&>path]:[vector-effect:non-scaling-stroke] lg:bottom-1/2 lg:h-full lg:w-full"
       >
         <path
           d="M-40 32C260 8 520 56 820 26C1100 -2 1280 48 1480 24"
@@ -150,16 +140,16 @@ export function CurvedEditorialBand() {
           strokeWidth="1.25"
         />
       </svg>
-      <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-center gap-6 px-5 text-[11px] font-medium uppercase tracking-[0.26em] text-cream/90 sm:gap-10 sm:text-xs">
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-[clamp(0.625rem,4vw,1.5rem)] gap-y-1 px-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-cream sm:px-5 sm:text-xs sm:tracking-[0.14em] lg:gap-x-6 lg:tracking-[0.18em] xl:gap-x-10 xl:tracking-[0.26em]">
         <span>Estética Facial</span>
-        <span className="text-gold/75">•</span>
-        <span className="font-serif text-sm tracking-[0.18em] text-gold italic sm:text-base">
+        <span aria-hidden="true" className="text-gold">•</span>
+        <span className="font-serif text-sm tracking-[0.08em] text-gold italic sm:text-base sm:tracking-[0.14em]">
           Beleza Natural
         </span>
-        <span className="text-gold/75">•</span>
+        <span aria-hidden="true" className="hidden text-gold sm:inline">•</span>
         <span className="hidden sm:inline">Avaliação Individual</span>
-        <span className="hidden text-gold/75 sm:inline">•</span>
-        <span className="hidden md:inline">Natal &amp; São Paulo do Potengi</span>
+        <span aria-hidden="true" className="hidden text-gold lg:inline">•</span>
+        <span className="hidden lg:inline">Natal &amp; São Paulo do Potengi</span>
       </div>
     </div>
   );
@@ -176,7 +166,7 @@ export function ContourWaveOverlay({
       viewBox="0 0 1200 320"
       preserveAspectRatio="none"
       fill="none"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${opacityClass}`}
+      className={`ambient-curve pointer-events-none absolute top-1/2 left-1/2 aspect-[15/4] w-[140%] -translate-1/2 max-lg:[&>path]:[vector-effect:non-scaling-stroke] lg:h-full lg:w-full ${opacityClass}`}
     >
       <path
         d="M-50 220C220 120 440 290 720 175C960 78 1100 180 1260 110"
@@ -209,7 +199,8 @@ export function LightSectionAtmosphere() {
       <div className="atmosphere-layer pointer-events-none absolute -inset-y-10 inset-x-0">
         <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#E5D4BD]/65 blur-3xl" />
         <div className="absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-gold/25 blur-3xl" />
-        <ContourWaveOverlay opacityClass="opacity-65" />
+        <div className="signature-orbit" />
+        <ContourWaveOverlay opacityClass="opacity-30" />
       </div>
     </div>
   );

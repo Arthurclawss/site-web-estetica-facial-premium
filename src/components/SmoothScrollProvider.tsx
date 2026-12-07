@@ -12,41 +12,10 @@ const SMOOTH_ANCHOR_EASE = (t: number) =>
 
 export function SmoothScrollProvider() {
   useEffect(() => {
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-    window.scrollTo(0, 0);
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     const refreshTriggers = () => {
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
     };
-
-    if (prefersReduced) {
-      document.fonts?.ready.then(refreshTriggers);
-      return;
-    }
-
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.2,
-    });
-
-    lenis.scrollTo(0, { immediate: true });
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const update = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
 
     let cancelled = false;
     document.fonts?.ready.then(() => {
@@ -54,40 +23,67 @@ export function SmoothScrollProvider() {
     });
     window.addEventListener("load", refreshTriggers);
 
-    // Smooth anchor navigation via Lenis
-    const handleAnchorClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement | null)?.closest("a[href^='#']");
-      if (!target) return;
-      const href = target.getAttribute("href");
-      if (!href) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const lenis = new Lenis({
+        lerp: 0.065,
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        syncTouch: true,
+        syncTouchLerp: 0.15,
+        touchMultiplier: 1,
+        allowNestedScroll: true,
+      });
 
-      e.preventDefault();
-      if (href === "#") {
-        lenis.scrollTo(0, {
-          duration: 1.65,
-          easing: SMOOTH_ANCHOR_EASE,
-        });
-        return;
-      }
+      lenis.on("scroll", ScrollTrigger.update);
 
-      const section = document.querySelector(href);
-      if (section) {
-        lenis.scrollTo(section as HTMLElement, {
-          offset: -68,
-          duration: 1.65,
-          easing: SMOOTH_ANCHOR_EASE,
-        });
-      }
-    };
+      const update = (time: number) => {
+        lenis.raf(time * 1000);
+      };
 
-    document.addEventListener("click", handleAnchorClick);
+      gsap.ticker.add(update);
+      gsap.ticker.lagSmoothing(0);
+
+      // Smooth anchor navigation via Lenis
+      const handleAnchorClick = (e: MouseEvent) => {
+        if (window.innerWidth < 1024) return;
+        const target = (e.target as HTMLElement | null)?.closest("a[href^='#']");
+        if (!target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = target.getAttribute("href");
+        if (!href) return;
+
+        if (href === "#") {
+          e.preventDefault();
+          lenis.scrollTo(0, {
+            duration: 1.65,
+            easing: SMOOTH_ANCHOR_EASE,
+          });
+          return;
+        }
+
+        const section = document.querySelector<HTMLElement>(href);
+        if (section) {
+          e.preventDefault();
+          lenis.scrollTo(section, {
+            duration: 1.65,
+            easing: SMOOTH_ANCHOR_EASE,
+          });
+        }
+      };
+
+      document.addEventListener("click", handleAnchorClick);
+
+      return () => {
+        document.removeEventListener("click", handleAnchorClick);
+        gsap.ticker.remove(update);
+        lenis.destroy();
+      };
+    });
 
     return () => {
       cancelled = true;
       window.removeEventListener("load", refreshTriggers);
-      document.removeEventListener("click", handleAnchorClick);
-      gsap.ticker.remove(update);
-      lenis.destroy();
+      media.revert();
     };
   }, []);
 

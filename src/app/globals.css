@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #EFE7DD;
-  --color-sand: #E3D6C7;
+  --color-cream: #F8F0E6;
+  --color-sand: #EAD9C6;
   --color-espresso: #352B28;
   --color-gold: #D2AD79;
   --color-gold-dark: #79552F;
@@ -11,7 +11,13 @@
 }
 
 html {
-  scroll-padding-top: 68px;
+  scroll-padding-top: 80px;
+}
+
+@media (width < 1024px) {
+  html {
+    scroll-padding-top: 124px;
+  }
 }
 
 body {
@@ -23,12 +29,73 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.signature-orbit {
+  position: absolute;
+  right: -12%;
+  top: 8%;
+  width: clamp(18rem, 38vw, 42rem);
+  aspect-ratio: 3 / 4;
+  border: 1px solid #ae804c55;
+  border-radius: 50%;
+  transform: rotate(36deg);
+  box-shadow: 0 0 0 16px #d2ad7914, 0 0 0 17px #ae804c40,
+    0 0 0 42px #d2ad7912, 0 0 0 43px #ae804c33;
+}
+
+:is(#locais, #procedimentos) .signature-orbit {
+  right: auto;
+  left: -17%;
+  transform: rotate(-32deg);
+}
+
+:is(#sobre, #sobre-mobile, #locais) {
+  background-image: linear-gradient(120deg, #dfc5a8, #f5e9dc 46%, #ead6bf);
+}
+
+@media (width < 1024px) {
+  .signature-orbit {
+    right: -14rem;
+    opacity: 0.65;
+  }
+
+  :is(#locais, #procedimentos) .signature-orbit {
+    left: -14rem;
+  }
+}
+
+:is(.section-edge, .section-blend, #locais)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b78c5470 32%, #d2ad79 50%, #b78c5470 68%, transparent);
+  pointer-events: none;
+}
+
+.section-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 5rem at top, #d2ad791c, transparent);
+  pointer-events: none;
+}
+
 .section-blend::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: clamp(5rem, 13vw, 11rem);
-  background: linear-gradient(to bottom, var(--section-from), transparent);
+  background: linear-gradient(120deg, #dfc5a8, #f5e9dc 46%, #ead6bf);
+  mask-image: linear-gradient(to bottom, black, transparent);
   pointer-events: none;
 }
 
